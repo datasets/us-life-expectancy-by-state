@@ -1,0 +1,698 @@
+{
+  "name": "us-life-expectancy-by-state",
+  "title": "US Life Expectancy by State and Sex",
+  "description": "Life expectancy at birth and at 65 for every US state, men and women, each year since 2018. In 2022 a baby born in Hawaii could expect to live about eight years longer than one born in West Virginia.",
+  "keywords": [
+    "life expectancy by state",
+    "us life expectancy",
+    "life expectancy by state and sex",
+    "state life tables",
+    "life expectancy at 65",
+    "life expectancy at birth",
+    "mortality",
+    "covid-19 life expectancy",
+    "cdc life tables"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.cdc.gov/other/agencymaterials.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC National Center for Health Statistics, U.S. State Life Tables and United States Life Tables",
+      "path": "https://www.cdc.gov/nchs/nvss/life-expectancy.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 2200,
+    "gate": {
+      "minRows": 765,
+      "key": [
+        "year",
+        "state_code",
+        "sex"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/us.csv": {
+          "minRows": 21,
+          "key": [
+            "year",
+            "sex"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "data/life-tables.csv": {
+          "minRows": 77265,
+          "key": [
+            "year",
+            "state_code",
+            "sex",
+            "age"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/life-expectancy.csv",
+      "name": "life-expectancy",
+      "title": "Life expectancy at birth and at 65 by state, sex and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state_code",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the deaths the figure is based on."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter postal code. DC is the District of Columbia."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State name."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "state, or district for the District of Columbia.",
+            "constraints": {
+              "enum": [
+                "state",
+                "district"
+              ]
+            }
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "total (both sexes), male or female.",
+            "constraints": {
+              "enum": [
+                "total",
+                "male",
+                "female"
+              ]
+            }
+          },
+          {
+            "name": "life_expectancy_at_birth",
+            "type": "number",
+            "description": "Years a newborn would live, on average, if the death rates of that year lasted for life.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "se_at_birth",
+            "type": "number",
+            "description": "Standard error of life_expectancy_at_birth, years. It covers chance variation only. Twice this, either side, is roughly a 95% range.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "life_expectancy_at_65",
+            "type": "number",
+            "description": "Further years a person aged 65 would live, on average, at that year's death rates.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "se_at_65",
+            "type": "number",
+            "description": "Standard error of life_expectancy_at_65, years.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/us.csv",
+      "name": "us",
+      "title": "Life expectancy at birth and at 65 for the whole United States",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "sex"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the deaths the figure is based on."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "total (both sexes), male or female.",
+            "constraints": {
+              "enum": [
+                "total",
+                "male",
+                "female"
+              ]
+            }
+          },
+          {
+            "name": "life_expectancy_at_birth",
+            "type": "number",
+            "description": "Years a newborn would live, on average, if the death rates of that year lasted for life.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "life_expectancy_at_65",
+            "type": "number",
+            "description": "Further years a person aged 65 would live, on average, at that year's death rates.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/life-tables.csv",
+      "name": "life-tables",
+      "title": "Full life tables by state, sex and single year of age",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state_code",
+          "sex",
+          "age"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the deaths the figure is based on."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter postal code. DC is the District of Columbia."
+          },
+          {
+            "name": "sex",
+            "type": "string",
+            "description": "total (both sexes), male or female.",
+            "constraints": {
+              "enum": [
+                "total",
+                "male",
+                "female"
+              ]
+            }
+          },
+          {
+            "name": "age",
+            "type": "integer",
+            "description": "Age at the start of the one-year interval. 100 means 100 and older.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "probability_of_dying",
+            "type": "number",
+            "description": "Chance of dying before the next birthday, from 0 to 1.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "survivors",
+            "type": "number",
+            "description": "Of 100,000 newborns, how many reach this age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "deaths",
+            "type": "number",
+            "description": "Of 100,000 newborns, how many die at this age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "person_years",
+            "type": "number",
+            "description": "Years lived at this age by the group of 100,000.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "person_years_above",
+            "type": "number",
+            "description": "Years lived from this age on by the group of 100,000.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "life_expectancy",
+            "type": "number",
+            "description": "Average further years of life at this age.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "se_probability_of_dying",
+            "type": "number",
+            "description": "Standard error of probability_of_dying. Blank for Indiana, men and women, 2019, and one New Mexico value.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "se_life_expectancy",
+            "type": "number",
+            "description": "Standard error of life_expectancy, years. Blank for most ages in Indiana, men and women, 2019: see the README.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "highest-and-lowest-2022",
+      "title": "In 2022 life expectancy ranged from 80 years in Hawaii to 72 in West Virginia",
+      "description": "The eight states with the highest life expectancy at birth in 2022 and the eight with the lowest, against the US average of 77.5 years. Hawaii led with 80.0 and West Virginia came last with 72.2, a gap of almost eight years. The other 34 states fall between the two groups. The axis starts at 71, not zero.",
+      "resources": [
+        "life-expectancy"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.life_expectancy_at_birth)",
+            "as": "e"
+          },
+          {
+            "filter": "datum.yr === 2022 && datum.sex === 'total' && datum.area_type === 'state'"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "e",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 8 || datum.rank >= 43"
+          },
+          {
+            "calculate": "datum.state + '  ' + format(datum.e, '.1f')",
+            "as": "lab"
+          },
+          {
+            "calculate": "77.5",
+            "as": "us"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "axis": {
+              "labelFontSize": 12,
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220
+            },
+            "sort": {
+              "field": "e",
+              "op": "max",
+              "order": "descending"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "strokeWidth": 3,
+              "color": "#b6bcc6"
+            },
+            "encoding": {
+              "x": {
+                "field": "us",
+                "type": "quantitative",
+                "title": "Life expectancy at birth, 2022 (years)",
+                "scale": {
+                  "domain": [
+                    71,
+                    81
+                  ],
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": "d"
+                }
+              },
+              "x2": {
+                "field": "e"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 130,
+              "opacity": 1,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "e",
+                "type": "quantitative"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "e",
+                  "title": "Life expectancy (years)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "rank",
+                  "title": "Rank out of 50"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "us": 77.5,
+                  "t": "US 77.5"
+                }
+              ]
+            },
+            "mark": {
+              "type": "rule",
+              "color": "#4b5563",
+              "strokeDash": [
+                4,
+                3
+              ]
+            },
+            "encoding": {
+              "x": {
+                "field": "us",
+                "type": "quantitative"
+              },
+              "y": null
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "us": 77.5,
+                  "t": "US average 77.5"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -7,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "us",
+                "type": "quantitative"
+              },
+              "y": {
+                "value": 14
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "change-since-2019",
+      "title": "By 2022 no state was back to its 2019 life expectancy: New Mexico was still 2.4 years short",
+      "description": "Change in life expectancy at birth from 2019 to 2022, for the eight states with the smallest losses and the eight with the largest. The grey mark is each state's lowest point. New Mexico was down 3.9 years at its lowest and still 2.4 down in 2022. Rhode Island was only 0.2 down, small enough to be chance.",
+      "resources": [
+        "life-expectancy"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.life_expectancy_at_birth)",
+            "as": "e"
+          },
+          {
+            "filter": "datum.yr >= 2019 && datum.yr <= 2022 && datum.sex === 'total' && datum.area_type === 'state'"
+          },
+          {
+            "calculate": "datum.yr === 2019 ? datum.e : 0",
+            "as": "b"
+          },
+          {
+            "calculate": "datum.yr === 2019 ? 1000 : datum.e",
+            "as": "later"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "b",
+                "as": "base"
+              },
+              {
+                "op": "min",
+                "field": "later",
+                "as": "low"
+              }
+            ],
+            "groupby": [
+              "state"
+            ]
+          },
+          {
+            "filter": "datum.yr === 2022"
+          },
+          {
+            "calculate": "datum.e - datum.base",
+            "as": "chg"
+          },
+          {
+            "calculate": "datum.low - datum.base",
+            "as": "lowchg"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "chg",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 8 || datum.rank >= 43"
+          },
+          {
+            "calculate": "datum.state + '  ' + replace(format(datum.chg, '.1f'), '-', '−')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "axis": {
+              "labelFontSize": 12,
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220
+            },
+            "sort": {
+              "field": "chg",
+              "op": "max",
+              "order": "descending"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": 14,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "chg",
+                "type": "quantitative",
+                "title": "Change in life expectancy at birth since 2019 (years)",
+                "scale": {
+                  "domain": [
+                    -4,
+                    0
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "tickCount": 5,
+                  "format": "d"
+                }
+              },
+              "color": {
+                "datum": "In 2022",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "In 2022",
+                    "Lowest point, 2020 to 2022"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolType": "square"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "base",
+                  "title": "2019 (years)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "low",
+                  "title": "Lowest, 2020 to 2022 (years)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "e",
+                  "title": "2022 (years)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "chg",
+                  "title": "Change, 2019 to 2022",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "tick",
+              "thickness": 4,
+              "size": 20,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "lowchg",
+                "type": "quantitative"
+              },
+              "color": {
+                "datum": "Lowest point, 2020 to 2022",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
