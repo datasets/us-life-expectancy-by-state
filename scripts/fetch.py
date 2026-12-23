@@ -1,13 +1,14 @@
 """Download the CDC's state and national life tables from its public file server.
     python3 scripts/fetch.py        (standard library only; about 5 minutes the first time, seconds after)
 
-The National Center for Health Statistics puts the tables behind each report in one folder on ftp.cdc.gov:
-four small Excel files per state and year (both sexes, male, female, standard errors). This script looks
-through the folders since volume 69 (2020), finds the ones that hold state or national life tables, and
-reads the files. A folder already in archive/ is only downloaded again if a file in it has changed.
+The National Center for Health Statistics puts each year's tables in one folder on ftp.cdc.gov: four small
+Excel files per state and year (both sexes, male, female, standard errors). State tables up to 2022, and all
+national ones, are filed under the report they belong to (National Vital Statistics Reports, "NVSR"). State
+tables from 2023 have a folder of their own under nvss/life-expectancy. This script looks through both places,
+finds the folders that hold state or national life tables, and reads the files. A folder already in archive/ is only downloaded again if a file in it has changed.
 
 Writes archive/state-<year>.csv and archive/us-<year>.csv, every figure exactly as in the Excel files, and
-archive/sources.json (URL, date on the server, bytes and sha256 of every file). The Excel files, about 20 MB
+archive/sources.json (URL, date on the server, bytes and sha256 of every file). The Excel files, about 30 MB
 in all, are not kept.
 """
 import concurrent.futures, csv, datetime, hashlib, html, io, json, pathlib, re, time, urllib.request, zipfile
@@ -15,8 +16,9 @@ import xml.etree.ElementTree as ET
 
 ARCHIVE = pathlib.Path(__file__).resolve().parent.parent / "archive"
 UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
-BASE = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/NVSR/"
-FIRST_VOLUME = 69
+BASE = "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/"
+REPORTS, OWN = BASE + "Publications/NVSR/", BASE + "nvss/life-expectancy/"
+FIRST_VOLUME = 69  # NVSR volume 69 (2020) has the 2018 tables
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 SEX = {"1": "total", "2": "male", "3": "female"}
 TYPOS = {"Illinois, 20120": "Illinois, 2020"}  # in the title of 71-02/IL4.xlsx
@@ -31,7 +33,10 @@ def get(url):
     for attempt in range(1, 6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
-                return r.read()
+                body = r.read()
+            if url.endswith("/") and b"</html>" not in body.lower():
+                raise ValueError("folder listing cut off")
+            return body
         except Exception as e:  # noqa: BLE001 - retry network errors, then fail loudly
             if attempt == 5:
                 stop(f"{url}: {e}")
@@ -99,9 +104,9 @@ def state_kind(name):
     return m and (m[1] or m[3], m[2] or m[4])
 
 
-def download(folder, names):
+def download(base, names):
     def one(name):
-        url = BASE + folder + "/" + name
+        url = base + name
         body = get(url)
         time.sleep(0.2)
         return name, url, body
@@ -116,13 +121,15 @@ def record(files, name, stamp, body):
 def main():
     ARCHIVE.mkdir(exist_ok=True)
     path = ARCHIVE / "sources.json"
-    old = {f["folder"]: f for f in json.loads(path.read_text())["folders"]} if path.exists() else {}
+    old = {f["url"]: f for f in json.loads(path.read_text())["folders"]} if path.exists() else {}
     today, folders = datetime.date.today().isoformat(), []
-    for folder, _ in listing(BASE):
-        m = re.fullmatch(r"(\d+)[-_](\d+)", folder)
-        if not m or int(m[1]) < FIRST_VOLUME:
-            continue
-        items = dict(listing(BASE + folder + "/"))
+    reports = [f for f, _ in listing(REPORTS) if (m := re.fullmatch(r"(\d+)[-_]\d+", f)) and int(m[1]) >= FIRST_VOLUME]
+    own = [f for f, s in listing(OWN) if s.endswith("<dir>")]
+    if not own:
+        stop(f"{OWN}: no folders")
+    for base, folder in [(REPORTS, f) for f in reports] + [(OWN, f) for f in own]:
+        url_folder = base + folder + "/"
+        items = dict(listing(url_folder))
         states = {n: s for n, s in items.items() if state_kind(n)}
         national = {n: s for n, s in items.items() if re.fullmatch(r"(?i)table0[1-3]\.xlsx", n)}
         wanted = states or national
@@ -130,13 +137,13 @@ def main():
             if states:
                 stop(f"{folder}: {len(states)} state files, expected 204")
             continue
-        before = old.get(folder)
+        before = old.get(url_folder)
         if before and {f["file"]: f["server"] for f in before["files"]} == wanted and \
                 (not before["output"] or (ARCHIVE / before["output"]).exists()):
             folders.append(before)
             continue
         files, rows, years = [], [], set()
-        for name, url, body in download(folder, sorted(wanted)):
+        for name, url, body in download(url_folder, sorted(wanted)):
             record(files, name, wanted[name], body)
             if states:
                 kind = state_kind(name)[1]
@@ -184,7 +191,7 @@ def main():
                 for name, sex, values in rows:
                     for age, v in enumerate(values):
                         w.writerow([name, sex, age] + v)
-        folders.append({"folder": folder, "url": BASE + folder + "/", "output": output, "retrieved": today, "files": files})
+        folders.append({"folder": folder, "url": url_folder, "output": output, "retrieved": today, "files": files})
         print(f"{folder}: {output}, {len(files)} files", flush=True)
     text = json.dumps({"userAgent": UA, "folders": folders}, indent=1)
     path.write_text(re.sub(r"\{\s+(\"file\"[^}]*?)\s+\}", lambda m: "{" + re.sub(r"\s*\n\s*", " ", m[1]) + "}", text) + "\n")

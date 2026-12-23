@@ -764,3 +764,309 @@ year,state_code,state,area_type,sex,life_expectancy_at_birth,se_at_birth,life_ex
 2022,WY,Wyoming,state,total,76.820,0.194,18.501,0.090
 2022,WY,Wyoming,state,male,74.606,0.280,17.469,0.125
 2022,WY,Wyoming,state,female,79.340,0.261,19.604,0.126
+2023,AL,Alabama,state,total,74.586,0.068,17.680,0.032
+2023,AL,Alabama,state,male,71.514,0.101,16.289,0.046
+2023,AL,Alabama,state,female,77.724,0.089,18.933,0.044
+2023,AK,Alaska,state,total,76.300,0.184,19.216,0.089
+2023,AK,Alaska,state,male,73.889,0.256,17.754,0.122
+2023,AK,Alaska,state,female,79.007,0.257,20.611,0.124
+2023,AZ,Arizona,state,total,77.915,0.055,19.474,0.028
+2023,AZ,Arizona,state,male,75.142,0.081,18.201,0.040
+2023,AZ,Arizona,state,female,80.885,0.073,20.697,0.038
+2023,AR,Arkansas,state,total,74.834,0.087,17.602,0.042
+2023,AR,Arkansas,state,male,72.148,0.125,16.332,0.060
+2023,AR,Arkansas,state,female,77.637,0.117,18.764,0.059
+2023,CA,California,state,total,80.213,0.022,20.330,0.013
+2023,CA,California,state,male,77.716,0.033,19.072,0.018
+2023,CA,California,state,female,83.046,0.029,21.754,0.017
+2023,CO,Colorado,state,total,79.258,0.059,19.857,0.031
+2023,CO,Colorado,state,male,76.837,0.086,18.738,0.044
+2023,CO,Colorado,state,female,81.865,0.076,20.926,0.043
+2023,CT,Connecticut,state,total,80.426,0.072,20.371,0.037
+2023,CT,Connecticut,state,male,77.926,0.107,19.135,0.053
+2023,CT,Connecticut,state,female,82.941,0.093,21.488,0.052
+2023,DE,Delaware,state,total,77.692,0.149,19.508,0.065
+2023,DE,Delaware,state,male,74.895,0.223,18.316,0.093
+2023,DE,Delaware,state,female,80.514,0.193,20.610,0.089
+2023,DC,District of Columbia,district,total,77.273,0.198,19.562,0.120
+2023,DC,District of Columbia,district,male,74.378,0.293,18.211,0.176
+2023,DC,District of Columbia,district,female,80.011,0.265,20.727,0.160
+2023,FL,Florida,state,total,78.778,0.031,19.848,0.015
+2023,FL,Florida,state,male,76.141,0.046,18.514,0.022
+2023,FL,Florida,state,female,81.581,0.041,21.191,0.021
+2023,GA,Georgia,state,total,76.901,0.045,18.495,0.023
+2023,GA,Georgia,state,male,74.293,0.066,17.218,0.033
+2023,GA,Georgia,state,female,79.522,0.059,19.656,0.032
+2023,HI,Hawaii,state,total,80.586,0.120,20.965,0.064
+2023,HI,Hawaii,state,male,77.661,0.174,19.273,0.089
+2023,HI,Hawaii,state,female,83.841,0.159,22.740,0.089
+2023,ID,Idaho,state,total,79.159,0.100,19.475,0.052
+2023,ID,Idaho,state,male,77.067,0.147,18.422,0.073
+2023,ID,Idaho,state,female,81.375,0.133,20.502,0.073
+2023,IL,Illinois,state,total,78.632,0.041,19.413,0.021
+2023,IL,Illinois,state,male,75.970,0.060,18.091,0.030
+2023,IL,Illinois,state,female,81.423,0.053,20.671,0.029
+2023,IN,Indiana,state,total,76.640,0.056,18.398,0.028
+2023,IN,Indiana,state,male,74.042,0.082,17.124,0.040
+2023,IN,Indiana,state,female,79.341,0.075,19.565,0.040
+2023,IA,Iowa,state,total,78.631,0.078,19.042,0.041
+2023,IA,Iowa,state,male,76.323,0.113,17.762,0.057
+2023,IA,Iowa,state,female,81.052,0.103,20.249,0.057
+2023,KS,Kansas,state,total,77.604,0.085,18.789,0.043
+2023,KS,Kansas,state,male,75.259,0.122,17.516,0.060
+2023,KS,Kansas,state,female,80.077,0.115,19.997,0.061
+2023,KY,Kentucky,state,total,74.630,0.070,17.458,0.034
+2023,KY,Kentucky,state,male,72.121,0.100,16.236,0.048
+2023,KY,Kentucky,state,female,77.257,0.095,18.576,0.048
+2023,LA,Louisiana,state,total,74.765,0.073,18.010,0.035
+2023,LA,Louisiana,state,male,71.530,0.107,16.634,0.049
+2023,LA,Louisiana,state,female,78.136,0.095,19.270,0.048
+2023,ME,Maine,state,total,77.763,0.125,19.023,0.053
+2023,ME,Maine,state,male,75.226,0.186,17.968,0.076
+2023,ME,Maine,state,female,80.401,0.161,20.017,0.073
+2023,MD,Maryland,state,total,78.672,0.059,19.627,0.030
+2023,MD,Maryland,state,male,75.994,0.087,18.339,0.043
+2023,MD,Maryland,state,female,81.423,0.077,20.869,0.042
+2023,MA,Massachusetts,state,total,80.534,0.049,20.097,0.027
+2023,MA,Massachusetts,state,male,78.188,0.073,18.837,0.038
+2023,MA,Massachusetts,state,female,82.904,0.064,21.274,0.037
+2023,MI,Michigan,state,total,77.814,0.046,18.977,0.022
+2023,MI,Michigan,state,male,75.398,0.067,17.768,0.032
+2023,MI,Michigan,state,female,80.320,0.061,20.102,0.031
+2023,MN,Minnesota,state,total,80.005,0.058,19.996,0.030
+2023,MN,Minnesota,state,male,77.880,0.083,18.766,0.042
+2023,MN,Minnesota,state,female,82.189,0.078,21.134,0.042
+2023,MS,Mississippi,state,total,73.779,0.092,17.353,0.043
+2023,MS,Mississippi,state,male,70.735,0.134,15.967,0.061
+2023,MS,Mississippi,state,female,76.876,0.121,18.587,0.060
+2023,MO,Missouri,state,total,76.541,0.060,18.451,0.029
+2023,MO,Missouri,state,male,73.780,0.087,17.091,0.041
+2023,MO,Missouri,state,female,79.409,0.079,19.702,0.040
+2023,MT,Montana,state,total,78.270,0.140,19.523,0.064
+2023,MT,Montana,state,male,76.295,0.202,18.580,0.090
+2023,MT,Montana,state,female,80.345,0.190,20.400,0.089
+2023,NE,Nebraska,state,total,78.744,0.100,19.089,0.053
+2023,NE,Nebraska,state,male,76.546,0.143,17.816,0.073
+2023,NE,Nebraska,state,female,81.012,0.135,20.255,0.074
+2023,NV,Nevada,state,total,77.287,0.083,18.732,0.042
+2023,NV,Nevada,state,male,74.617,0.121,17.502,0.059
+2023,NV,Nevada,state,female,80.362,0.109,20.135,0.059
+2023,NH,New Hampshire,state,total,79.399,0.113,19.470,0.054
+2023,NH,New Hampshire,state,male,77.251,0.166,18.466,0.077
+2023,NH,New Hampshire,state,female,81.686,0.149,20.458,0.075
+2023,NJ,New Jersey,state,total,80.630,0.044,20.340,0.024
+2023,NJ,New Jersey,state,male,78.305,0.065,19.084,0.034
+2023,NJ,New Jersey,state,female,83.027,0.057,21.549,0.033
+2023,NM,New Mexico,state,total,75.658,0.111,19.292,0.050
+2023,NM,New Mexico,state,male,72.268,0.162,17.967,0.072
+2023,NM,New Mexico,state,female,79.302,0.146,20.477,0.068
+2023,NY,New York,state,total,80.444,0.031,20.431,0.017
+2023,NY,New York,state,male,77.993,0.045,19.079,0.024
+2023,NY,New York,state,female,82.996,0.041,21.776,0.023
+2023,NC,North Carolina,state,total,76.808,0.046,18.676,0.023
+2023,NC,North Carolina,state,male,74.071,0.067,17.374,0.032
+2023,NC,North Carolina,state,female,79.577,0.060,19.840,0.031
+2023,ND,North Dakota,state,total,78.839,0.165,19.852,0.087
+2023,ND,North Dakota,state,male,76.243,0.233,18.264,0.117
+2023,ND,North Dakota,state,female,81.586,0.225,21.279,0.124
+2023,OH,Ohio,state,total,76.842,0.043,18.561,0.021
+2023,OH,Ohio,state,male,74.226,0.063,17.253,0.030
+2023,OH,Ohio,state,female,79.542,0.057,19.752,0.029
+2023,OK,Oklahoma,state,total,75.084,0.075,17.652,0.038
+2023,OK,Oklahoma,state,male,72.589,0.107,16.461,0.053
+2023,OK,Oklahoma,state,female,77.677,0.101,18.720,0.053
+2023,OR,Oregon,state,total,78.222,0.070,19.289,0.035
+2023,OR,Oregon,state,male,75.543,0.104,18.061,0.051
+2023,OR,Oregon,state,female,81.115,0.091,20.516,0.049
+2023,PA,Pennsylvania,state,total,78.346,0.040,19.171,0.020
+2023,PA,Pennsylvania,state,male,75.815,0.058,17.837,0.028
+2023,PA,Pennsylvania,state,female,80.941,0.052,20.388,0.027
+2023,RI,Rhode Island,state,total,79.665,0.132,19.755,0.067
+2023,RI,Rhode Island,state,male,77.314,0.192,18.377,0.096
+2023,RI,Rhode Island,state,female,82.017,0.177,21.004,0.093
+2023,SC,South Carolina,state,total,76.204,0.066,18.639,0.031
+2023,SC,South Carolina,state,male,73.304,0.098,17.368,0.045
+2023,SC,South Carolina,state,female,79.149,0.087,19.787,0.042
+2023,SD,South Dakota,state,total,78.445,0.157,19.809,0.075
+2023,SD,South Dakota,state,male,76.271,0.222,18.401,0.101
+2023,SD,South Dakota,state,female,80.711,0.218,21.118,0.107
+2023,TN,Tennessee,state,total,74.870,0.057,17.770,0.028
+2023,TN,Tennessee,state,male,72.031,0.084,16.622,0.039
+2023,TN,Tennessee,state,female,77.806,0.075,18.807,0.038
+2023,TX,Texas,state,total,78.128,0.026,18.894,0.015
+2023,TX,Texas,state,male,75.729,0.038,17.692,0.021
+2023,TX,Texas,state,female,80.685,0.034,20.089,0.021
+2023,UT,Utah,state,total,79.559,0.076,19.505,0.045
+2023,UT,Utah,state,male,77.690,0.111,18.607,0.064
+2023,UT,Utah,state,female,81.539,0.102,20.386,0.063
+2023,VT,Vermont,state,total,78.995,0.176,19.717,0.080
+2023,VT,Vermont,state,male,76.391,0.269,18.763,0.115
+2023,VT,Vermont,state,female,81.726,0.216,20.603,0.110
+2023,VA,Virginia,state,total,78.464,0.048,19.126,0.025
+2023,VA,Virginia,state,male,76.102,0.071,17.921,0.036
+2023,VA,Virginia,state,female,80.921,0.064,20.287,0.035
+2023,WA,Washington,state,total,78.961,0.051,19.742,0.027
+2023,WA,Washington,state,male,76.543,0.075,18.576,0.038
+2023,WA,Washington,state,female,81.615,0.068,20.932,0.037
+2023,WV,West Virginia,state,total,73.866,0.116,17.444,0.052
+2023,WV,West Virginia,state,male,71.240,0.166,16.184,0.073
+2023,WV,West Virginia,state,female,76.692,0.156,18.617,0.073
+2023,WI,Wisconsin,state,total,78.929,0.059,19.566,0.028
+2023,WI,Wisconsin,state,male,76.629,0.085,18.307,0.040
+2023,WI,Wisconsin,state,female,81.338,0.079,20.758,0.040
+2023,WY,Wyoming,state,total,77.831,0.190,19.124,0.090
+2023,WY,Wyoming,state,male,75.820,0.277,18.313,0.127
+2023,WY,Wyoming,state,female,80.035,0.252,19.921,0.126
+2024,AL,Alabama,state,total,75.201,0.067,17.777,0.032
+2024,AL,Alabama,state,male,72.164,0.098,16.410,0.046
+2024,AL,Alabama,state,female,78.283,0.087,18.990,0.044
+2024,AK,Alaska,state,total,76.802,0.182,19.367,0.090
+2024,AK,Alaska,state,male,74.485,0.259,18.235,0.125
+2024,AK,Alaska,state,female,79.398,0.249,20.438,0.127
+2024,AZ,Arizona,state,total,78.228,0.054,19.548,0.027
+2024,AZ,Arizona,state,male,75.665,0.079,18.308,0.039
+2024,AZ,Arizona,state,female,80.959,0.072,20.749,0.037
+2024,AR,Arkansas,state,total,75.268,0.085,17.604,0.042
+2024,AR,Arkansas,state,male,72.733,0.122,16.262,0.060
+2024,AR,Arkansas,state,female,77.894,0.115,18.844,0.059
+2024,CA,California,state,total,80.841,0.022,20.626,0.013
+2024,CA,California,state,male,78.493,0.032,19.392,0.018
+2024,CA,California,state,female,83.508,0.029,22.037,0.018
+2024,CO,Colorado,state,total,79.746,0.058,20.127,0.031
+2024,CO,Colorado,state,male,77.550,0.084,19.073,0.044
+2024,CO,Colorado,state,female,82.092,0.077,21.136,0.043
+2024,CT,Connecticut,state,total,80.851,0.071,20.502,0.037
+2024,CT,Connecticut,state,male,78.525,0.104,19.206,0.052
+2024,CT,Connecticut,state,female,83.167,0.093,21.677,0.051
+2024,DE,Delaware,state,total,78.324,0.146,19.598,0.064
+2024,DE,Delaware,state,male,75.816,0.216,18.408,0.092
+2024,DE,Delaware,state,female,80.835,0.194,20.710,0.089
+2024,DC,District of Columbia,district,total,78.402,0.191,19.986,0.120
+2024,DC,District of Columbia,district,male,75.225,0.283,18.428,0.171
+2024,DC,District of Columbia,district,female,81.464,0.250,21.322,0.163
+2024,FL,Florida,state,total,79.448,0.030,19.984,0.015
+2024,FL,Florida,state,male,76.969,0.044,18.636,0.021
+2024,FL,Florida,state,female,82.067,0.040,21.339,0.021
+2024,GA,Georgia,state,total,77.445,0.043,18.650,0.023
+2024,GA,Georgia,state,male,74.901,0.064,17.398,0.033
+2024,GA,Georgia,state,female,80.007,0.057,19.801,0.032
+2024,HI,Hawaii,state,total,80.871,0.116,20.823,0.064
+2024,HI,Hawaii,state,male,78.163,0.168,19.099,0.089
+2024,HI,Hawaii,state,female,83.942,0.155,22.738,0.088
+2024,ID,Idaho,state,total,79.600,0.097,19.608,0.051
+2024,ID,Idaho,state,male,77.576,0.143,18.651,0.074
+2024,ID,Idaho,state,female,81.741,0.128,20.540,0.071
+2024,IL,Illinois,state,total,79.212,0.040,19.581,0.021
+2024,IL,Illinois,state,male,76.826,0.058,18.273,0.030
+2024,IL,Illinois,state,female,81.705,0.053,20.849,0.029
+2024,IN,Indiana,state,total,77.173,0.055,18.527,0.028
+2024,IN,Indiana,state,male,74.687,0.081,17.301,0.040
+2024,IN,Indiana,state,female,79.749,0.073,19.651,0.040
+2024,IA,Iowa,state,total,78.787,0.076,19.146,0.041
+2024,IA,Iowa,state,male,76.557,0.110,17.884,0.057
+2024,IA,Iowa,state,female,81.119,0.103,20.326,0.057
+2024,KS,Kansas,state,total,78.023,0.083,18.896,0.044
+2024,KS,Kansas,state,male,75.922,0.120,17.759,0.061
+2024,KS,Kansas,state,female,80.213,0.113,19.964,0.061
+2024,KY,Kentucky,state,total,75.453,0.067,17.545,0.034
+2024,KY,Kentucky,state,male,73.011,0.097,16.381,0.048
+2024,KY,Kentucky,state,female,77.999,0.090,18.612,0.047
+2024,LA,Louisiana,state,total,75.499,0.071,17.995,0.035
+2024,LA,Louisiana,state,male,72.506,0.104,16.551,0.049
+2024,LA,Louisiana,state,female,78.596,0.094,19.338,0.047
+2024,ME,Maine,state,total,78.248,0.122,19.189,0.054
+2024,ME,Maine,state,male,75.736,0.179,17.991,0.077
+2024,ME,Maine,state,female,80.864,0.161,20.336,0.074
+2024,MD,Maryland,state,total,79.225,0.057,19.632,0.030
+2024,MD,Maryland,state,male,76.802,0.084,18.409,0.043
+2024,MD,Maryland,state,female,81.698,0.074,20.813,0.041
+2024,MA,Massachusetts,state,total,81.131,0.048,20.282,0.027
+2024,MA,Massachusetts,state,male,79.121,0.070,19.112,0.038
+2024,MA,Massachusetts,state,female,83.149,0.064,21.390,0.037
+2024,MI,Michigan,state,total,78.380,0.045,19.076,0.022
+2024,MI,Michigan,state,male,76.105,0.066,17.871,0.032
+2024,MI,Michigan,state,female,80.727,0.059,20.207,0.031
+2024,MN,Minnesota,state,total,80.280,0.056,20.026,0.030
+2024,MN,Minnesota,state,male,78.200,0.082,18.916,0.042
+2024,MN,Minnesota,state,female,82.440,0.075,21.069,0.042
+2024,MS,Mississippi,state,total,73.927,0.092,17.425,0.044
+2024,MS,Mississippi,state,male,70.738,0.133,15.935,0.061
+2024,MS,Mississippi,state,female,77.185,0.123,18.764,0.060
+2024,MO,Missouri,state,total,76.949,0.059,18.476,0.029
+2024,MO,Missouri,state,male,74.454,0.086,17.257,0.041
+2024,MO,Missouri,state,female,79.517,0.078,19.589,0.040
+2024,MT,Montana,state,total,78.171,0.141,19.465,0.064
+2024,MT,Montana,state,male,75.801,0.205,18.316,0.092
+2024,MT,Montana,state,female,80.715,0.187,20.563,0.089
+2024,NE,Nebraska,state,total,79.014,0.099,19.309,0.053
+2024,NE,Nebraska,state,male,76.931,0.142,18.129,0.073
+2024,NE,Nebraska,state,female,81.162,0.135,20.387,0.075
+2024,NV,Nevada,state,total,77.687,0.081,18.903,0.041
+2024,NV,Nevada,state,male,75.118,0.118,17.684,0.059
+2024,NV,Nevada,state,female,80.673,0.108,20.327,0.058
+2024,NH,New Hampshire,state,total,79.927,0.111,19.712,0.054
+2024,NH,New Hampshire,state,male,77.792,0.164,18.659,0.076
+2024,NH,New Hampshire,state,female,82.157,0.145,20.713,0.075
+2024,NJ,New Jersey,state,total,81.155,0.042,20.426,0.024
+2024,NJ,New Jersey,state,male,79.002,0.062,19.168,0.033
+2024,NJ,New Jersey,state,female,83.362,0.055,21.640,0.033
+2024,NM,New Mexico,state,total,76.282,0.109,19.365,0.050
+2024,NM,New Mexico,state,male,73.176,0.159,18.015,0.073
+2024,NM,New Mexico,state,female,79.625,0.144,20.636,0.068
+2024,NY,New York,state,total,81.014,0.030,20.643,0.017
+2024,NY,New York,state,male,78.672,0.045,19.330,0.024
+2024,NY,New York,state,female,83.452,0.040,21.957,0.023
+2024,NC,North Carolina,state,total,77.635,0.044,18.894,0.022
+2024,NC,North Carolina,state,male,75.131,0.065,17.635,0.032
+2024,NC,North Carolina,state,female,80.138,0.058,20.022,0.031
+2024,ND,North Dakota,state,total,78.946,0.163,19.745,0.086
+2024,ND,North Dakota,state,male,76.601,0.234,18.454,0.119
+2024,ND,North Dakota,state,female,81.468,0.221,20.942,0.122
+2024,OH,Ohio,state,total,77.473,0.042,18.634,0.021
+2024,OH,Ohio,state,male,75.164,0.061,17.440,0.030
+2024,OH,Ohio,state,female,79.836,0.056,19.726,0.029
+2024,OK,Oklahoma,state,total,75.252,0.074,17.541,0.037
+2024,OK,Oklahoma,state,male,72.812,0.107,16.372,0.053
+2024,OK,Oklahoma,state,female,77.789,0.099,18.601,0.052
+2024,OR,Oregon,state,total,78.677,0.070,19.482,0.036
+2024,OR,Oregon,state,male,76.235,0.102,18.304,0.052
+2024,OR,Oregon,state,female,81.277,0.093,20.631,0.049
+2024,PA,Pennsylvania,state,total,78.956,0.039,19.330,0.020
+2024,PA,Pennsylvania,state,male,76.594,0.056,17.958,0.027
+2024,PA,Pennsylvania,state,female,81.363,0.052,20.596,0.027
+2024,RI,Rhode Island,state,total,80.309,0.126,19.852,0.066
+2024,RI,Rhode Island,state,male,78.047,0.184,18.524,0.093
+2024,RI,Rhode Island,state,female,82.591,0.167,21.095,0.090
+2024,SC,South Carolina,state,total,76.755,0.065,18.761,0.031
+2024,SC,South Carolina,state,male,73.987,0.096,17.425,0.044
+2024,SC,South Carolina,state,female,79.554,0.086,19.987,0.042
+2024,SD,South Dakota,state,total,78.266,0.159,19.828,0.073
+2024,SD,South Dakota,state,male,75.764,0.231,18.568,0.102
+2024,SD,South Dakota,state,female,80.952,0.213,21.005,0.103
+2024,TN,Tennessee,state,total,75.611,0.055,17.868,0.027
+2024,TN,Tennessee,state,male,73.101,0.080,16.715,0.039
+2024,TN,Tennessee,state,female,78.174,0.073,18.912,0.038
+2024,TX,Texas,state,total,78.593,0.025,19.048,0.015
+2024,TX,Texas,state,male,76.271,0.037,17.831,0.021
+2024,TX,Texas,state,female,81.073,0.034,20.270,0.020
+2024,UT,Utah,state,total,79.920,0.075,19.638,0.045
+2024,UT,Utah,state,male,78.287,0.109,18.868,0.064
+2024,UT,Utah,state,female,81.643,0.100,20.394,0.062
+2024,VT,Vermont,state,total,79.181,0.184,19.939,0.081
+2024,VT,Vermont,state,male,76.806,0.266,18.635,0.115
+2024,VT,Vermont,state,female,81.625,0.248,21.155,0.112
+2024,VA,Virginia,state,total,79.093,0.047,19.316,0.025
+2024,VA,Virginia,state,male,76.974,0.069,18.142,0.036
+2024,VA,Virginia,state,female,81.279,0.063,20.451,0.035
+2024,WA,Washington,state,total,79.562,0.050,19.865,0.027
+2024,WA,Washington,state,male,77.342,0.072,18.720,0.038
+2024,WA,Washington,state,female,81.969,0.066,21.024,0.038
+2024,WV,West Virginia,state,total,74.758,0.113,17.461,0.052
+2024,WV,West Virginia,state,male,72.560,0.163,16.349,0.074
+2024,WV,West Virginia,state,female,77.093,0.153,18.523,0.073
+2024,WI,Wisconsin,state,total,79.513,0.057,19.742,0.029
+2024,WI,Wisconsin,state,male,77.363,0.083,18.505,0.040
+2024,WI,Wisconsin,state,female,81.714,0.078,20.877,0.040
+2024,WY,Wyoming,state,total,77.793,0.191,19.021,0.091
+2024,WY,Wyoming,state,male,75.995,0.271,18.159,0.126
+2024,WY,Wyoming,state,female,79.735,0.263,19.846,0.129

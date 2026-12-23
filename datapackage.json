@@ -1,7 +1,7 @@
 {
   "name": "us-life-expectancy-by-state",
   "title": "US Life Expectancy by State and Sex",
-  "description": "Life expectancy at birth and at 65 for every US state, men and women, each year since 2018. In 2022 a baby born in Hawaii could expect to live about eight years longer than one born in West Virginia.",
+  "description": "Life expectancy at birth and at 65 for every US state, men and women, each year since 2018. At 2024 death rates a baby born in New Jersey would live to 81 on average, and one born in Mississippi to 74.",
   "keywords": [
     "life expectancy by state",
     "us life expectancy",
@@ -30,9 +30,9 @@
     "mode": "living",
     "refresh": "annual",
     "workflow": ".github/workflows/update.yml",
-    "maxLagDays": 2200,
+    "maxLagDays": 1500,
     "gate": {
-      "minRows": 765,
+      "minRows": 1071,
       "key": [
         "year",
         "state_code",
@@ -51,7 +51,7 @@
           "maxKeyLoss": 0
         },
         "data/life-tables.csv": {
-          "minRows": 77265,
+          "minRows": 108171,
           "key": [
             "year",
             "state_code",
@@ -129,7 +129,7 @@
           {
             "name": "se_at_birth",
             "type": "number",
-            "description": "Standard error of life_expectancy_at_birth, years. It covers chance variation only. Twice this, either side, is roughly a 95% range.",
+            "description": "Standard error of life_expectancy_at_birth, years. It covers chance variation in deaths only. Twice this, either side, is roughly a 95% range.",
             "constraints": {
               "minimum": 0
             }
@@ -308,7 +308,7 @@
           {
             "name": "se_life_expectancy",
             "type": "number",
-            "description": "Standard error of life_expectancy, years. Blank for most ages in Indiana, men and women, 2019: see the README.",
+            "description": "Standard error of life_expectancy, years. Blank for most ages for Indiana, men and women, 2019: see the README.",
             "constraints": {
               "minimum": 0
             }
@@ -319,9 +319,9 @@
   ],
   "views": [
     {
-      "name": "highest-and-lowest-2022",
-      "title": "In 2022 life expectancy ranged from 80 years in Hawaii to 72 in West Virginia",
-      "description": "The eight states with the highest life expectancy at birth in 2022 and the eight with the lowest, against the US average of 77.5 years. Hawaii led with 80.0 and West Virginia came last with 72.2, a gap of almost eight years. The other 34 states fall between the two groups. The axis starts at 71, not zero.",
+      "name": "highest-and-lowest-2024",
+      "title": "Life expectancy in 2024 ranged from 81 years in New Jersey to 74 in Mississippi",
+      "description": "The eight states with the highest life expectancy at birth in 2024 and the eight with the lowest, against the US average of 79.0 years. New Jersey and Massachusetts are too close to separate at the top. All eight of the lowest are in the South. The axis starts at 73, not zero.",
       "resources": [
         "life-expectancy"
       ],
@@ -339,7 +339,7 @@
             "as": "e"
           },
           {
-            "filter": "datum.yr === 2022 && datum.sex === 'total' && datum.area_type === 'state'"
+            "filter": "datum.yr === 2024 && datum.sex === 'total' && datum.area_type === 'state'"
           },
           {
             "window": [
@@ -363,7 +363,7 @@
             "as": "lab"
           },
           {
-            "calculate": "77.5",
+            "calculate": "79",
             "as": "us"
           }
         ],
@@ -396,11 +396,11 @@
               "x": {
                 "field": "us",
                 "type": "quantitative",
-                "title": "Life expectancy at birth, 2022 (years)",
+                "title": "Life expectancy at birth, 2024 (years)",
                 "scale": {
                   "domain": [
-                    71,
-                    81
+                    73,
+                    82
                   ],
                   "nice": false,
                   "zero": false
@@ -449,8 +449,8 @@
             "data": {
               "values": [
                 {
-                  "us": 77.5,
-                  "t": "US 77.5"
+                  "us": 79,
+                  "t": "US 79.0"
                 }
               ]
             },
@@ -474,8 +474,8 @@
             "data": {
               "values": [
                 {
-                  "us": 77.5,
-                  "t": "US average 77.5"
+                  "us": 79,
+                  "t": "US average 79.0"
                 }
               ]
             },
@@ -504,16 +504,16 @@
       }
     },
     {
-      "name": "change-since-2019",
-      "title": "By 2022 no state was back to its 2019 life expectancy: New Mexico was still 2.4 years short",
-      "description": "Change in life expectancy at birth from 2019 to 2022, for the eight states with the smallest losses and the eight with the largest. The grey mark is each state's lowest point. New Mexico was down 3.9 years at its lowest and still 2.4 down in 2022. Rhode Island was only 0.2 down, small enough to be chance.",
+      "name": "change-2019-to-2024",
+      "title": "By 2024, 14 states were clearly above their 2019 life expectancy and 14 clearly below",
+      "description": "Change in life expectancy at birth from 2019 to 2024, for the 28 states where it is larger than chance alone would explain. New Jersey gained 1.1 years. Alaska and Oregon were still 0.9 short. The other 22 states are too close to call. CDC changed its population estimates in 2021, which may affect the comparison.",
       "resources": [
         "life-expectancy"
       ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 400,
+        "height": 520,
         "transform": [
           {
             "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
@@ -524,15 +524,19 @@
             "as": "e"
           },
           {
-            "filter": "datum.yr >= 2019 && datum.yr <= 2022 && datum.sex === 'total' && datum.area_type === 'state'"
+            "calculate": "toNumber(datum.se_at_birth)",
+            "as": "se"
+          },
+          {
+            "filter": "(datum.yr === 2019 || datum.yr === 2024) && datum.sex === 'total' && datum.area_type === 'state'"
           },
           {
             "calculate": "datum.yr === 2019 ? datum.e : 0",
             "as": "b"
           },
           {
-            "calculate": "datum.yr === 2019 ? 1000 : datum.e",
-            "as": "later"
+            "calculate": "datum.se * datum.se",
+            "as": "v"
           },
           {
             "joinaggregate": [
@@ -542,9 +546,9 @@
                 "as": "base"
               },
               {
-                "op": "min",
-                "field": "later",
-                "as": "low"
+                "op": "sum",
+                "field": "v",
+                "as": "var"
               }
             ],
             "groupby": [
@@ -552,35 +556,17 @@
             ]
           },
           {
-            "filter": "datum.yr === 2022"
+            "filter": "datum.yr === 2024"
           },
           {
             "calculate": "datum.e - datum.base",
             "as": "chg"
           },
           {
-            "calculate": "datum.low - datum.base",
-            "as": "lowchg"
+            "filter": "abs(datum.chg) > 1.96 * sqrt(datum.var)"
           },
           {
-            "window": [
-              {
-                "op": "row_number",
-                "as": "rank"
-              }
-            ],
-            "sort": [
-              {
-                "field": "chg",
-                "order": "descending"
-              }
-            ]
-          },
-          {
-            "filter": "datum.rank <= 8 || datum.rank >= 43"
-          },
-          {
-            "calculate": "datum.state + '  ' + replace(format(datum.chg, '.1f'), '-', '−')",
+            "calculate": "datum.state + '  ' + (datum.chg > 0 ? '+' : '−') + format(abs(datum.chg), '.1f')",
             "as": "lab"
           }
         ],
@@ -606,44 +592,38 @@
           {
             "mark": {
               "type": "bar",
-              "height": 14,
+              "height": 12,
               "opacity": 1
             },
             "encoding": {
               "x": {
                 "field": "chg",
                 "type": "quantitative",
-                "title": "Change in life expectancy at birth since 2019 (years)",
+                "title": "Change in life expectancy at birth, 2019 to 2024 (years)",
                 "scale": {
                   "domain": [
-                    -4,
-                    0
+                    -1.2,
+                    1.2
                   ],
                   "nice": false
                 },
                 "axis": {
-                  "tickCount": 5,
-                  "format": "d"
+                  "values": [
+                    -1,
+                    -0.5,
+                    0,
+                    0.5,
+                    1
+                  ],
+                  "labelExpr": "datum.value === 0 ? '0' : format(datum.value, '+.1f')"
                 }
               },
               "color": {
-                "datum": "In 2022",
-                "type": "nominal",
-                "title": null,
-                "scale": {
-                  "domain": [
-                    "In 2022",
-                    "Lowest point, 2020 to 2022"
-                  ],
-                  "range": [
-                    "#111827",
-                    "#8b929d"
-                  ]
+                "condition": {
+                  "test": "datum.chg > 0",
+                  "value": "#111827"
                 },
-                "legend": {
-                  "orient": "top",
-                  "symbolType": "square"
-                }
+                "value": "#8b929d"
               },
               "tooltip": [
                 {
@@ -656,39 +636,36 @@
                   "format": ".1f"
                 },
                 {
-                  "field": "low",
-                  "title": "Lowest, 2020 to 2022 (years)",
-                  "format": ".1f"
-                },
-                {
                   "field": "e",
-                  "title": "2022 (years)",
+                  "title": "2024 (years)",
                   "format": ".1f"
                 },
                 {
                   "field": "chg",
-                  "title": "Change, 2019 to 2022",
-                  "format": ".1f"
+                  "title": "Change (years)",
+                  "format": "+.1f"
                 }
               ]
             }
           },
           {
+            "data": {
+              "values": [
+                {
+                  "z": 0
+                }
+              ]
+            },
             "mark": {
-              "type": "tick",
-              "thickness": 4,
-              "size": 20,
-              "opacity": 1
+              "type": "rule",
+              "color": "#4b5563"
             },
             "encoding": {
               "x": {
-                "field": "lowchg",
+                "field": "z",
                 "type": "quantitative"
               },
-              "color": {
-                "datum": "Lowest point, 2020 to 2022",
-                "type": "nominal"
-              }
+              "y": null
             }
           }
         ]
