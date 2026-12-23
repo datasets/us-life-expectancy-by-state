@@ -5,7 +5,7 @@ Updated annually, when the CDC publishes new state tables (see Upkeep). The 2024
 ## What stands out
 
 - **The lowest figures are in the South.** Mississippi (74 years) and West Virginia (75) come last, followed by Alabama, Oklahoma and Arkansas. New Jersey and Massachusetts are level at the top.
-- **Recovery since 2019 is split.** By 2024, 14 states were clearly above their 2019 life expectancy and 14 clearly below. The other 22 are too close to call. New Jersey gained most, about a year. Alaska and Oregon were almost a year short.
+- **Recovery since 2019 is split.** By 2024, 14 states were clearly above their 2019 life expectancy and 14 clearly below. The other 22 are too close to call, and with 50 states tested, two or three of the 28 may be chance. New Jersey gained most, about a year. Alaska and Oregon were almost a year short.
 - **Men in some states outlive women in others.** At 2024 death rates, men in Massachusetts live to 79 on average and women in West Virginia to 77. Men in more than a dozen states are ahead of West Virginia's women.
 - **The pandemic years hit states at different times.** New York fell furthest in 2020, by 2.9 years, then began to recover. In most states 2021 was worse: New Mexico was by then down almost four years.
 - **Hawaii no longer leads.** It had the highest figure every year from 2018 to 2022, and was fourth in 2024.
