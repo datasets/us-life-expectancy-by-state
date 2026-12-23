@@ -1,7 +1,7 @@
 {
   "name": "us-life-expectancy-by-state",
   "title": "US Life Expectancy by State and Sex",
-  "description": "Life expectancy at birth and at 65 for every US state, men and women, each year since 2018. At 2024 death rates a baby born in New Jersey would live to 81 on average, and one born in Mississippi to 74.",
+  "description": "At 2024 death rates, a baby born in New Jersey would live to 81 on average, and one born in Mississippi to 74. Life expectancy at birth and at 65 for every US state, for men and women, each year since 2018.",
   "keywords": [
     "life expectancy by state",
     "us life expectancy",
